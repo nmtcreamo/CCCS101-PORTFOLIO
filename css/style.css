@@ -5,11 +5,17 @@
 --color-on-primary: #FFFFFF;
 --color-primary-container: #CBB5FF;
 --color-on-primary-container: #1C1B1A;
+
 --color-surface: #F4F0E8;
+ --color-surface-container-low: #ECE7DC;
 
 --color-outline: #1C1B43;
 --color-dot-grid: #C9C6BF;
 
+/*spacing*/
+--gutter-md: 16px;
+--gutter-xs: 4px;
+--gutter-sm: 8px;
 
 /*radii*/
 --radius-sm: 4px;
@@ -17,22 +23,106 @@
 }
 
 .portfolio-shell {
-    flex-direction: row;
-  }
+flex-direction: row;
+}
 
 .dot-paper {
-  background-image: radial-gradient(var(--color-dot-grid) 1.15px, transparent 1.15px);
-  background-size: 20px 20px;
+background-image: radial-gradient(var(--color-dot-grid) 1.15px, transparent 1.15px);
+background-size: 20px 20px;
 }
 .notebook {
-  flex: 1 1 0%;
-  min-width: 0;
-  background-color: var(--color-surface);
-  border: 2px solid var(--color-outline);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  z-index: 10;
+flex: 1 1 0%;
+min-width: 0;
+background-color: var(--color-surface);
+border: 2px solid var(--color-outline);
+border-radius: var(--radius-sm);
+box-shadow: var(--shadow-sm);
+display: flex;
+flex-direction: column;
+position: relative;
+z-index: 10;
 }
+/* --------------------------------------------------------------------------
+   3. Surface & Color Classes
+   -------------------------------------------------------------------------- */
+.surface-card {
+  background-color: var();
+  
+}
+.surface-primary-container {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.surface-secondary {
+  background-color: var();
+  
+}
+
+.surface-tertiary {
+  background-color: var(--color-tertiary);
+  
+}
+
+
+/* Mobile / Tablet Header -- gets triggered by the @mobile */ 
+.mobile-header {
+border-bottom: 2px solid var(--color-outline);
+background-color: var(--color-surface-container-low);
+padding: var(--gutter-sm) var(--gutter-md);
+}
+
+.mobile-nav {
+display: flex;
+flex-wrap: wrap;
+gap: var(--gutter-xs);
+}
+
+.mobile-tab {
+padding: var(--gutter-xs) var(--gutter-sm);
+border-radius: var(--radius-sm);
+border: 1px solid var(--color-outline);
+font-family: var(--font-display);
+font-size: var(--text-label-sm-size);
+line-height: var(--text-label-sm-lh);
+font-weight: 500;
+letter-spacing: 0.5px;
+text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Typography
+   -------------------------------------------------------------------------- */
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: var(--text-body-md-size);
+  line-height: var(--text-body-md-lh);
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  body {
+    padding: var(--gutter-md);
+  }
+  .notebook-page,
+  .sketchbook-main {
+    padding: var(--gutter-xl);
+  }
+
+  .grid-2col,
+  .binary-grid--1col,
+  .info-dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .avatar-frame {
+    width: 11rem;
+  }
+}
+
+
+
