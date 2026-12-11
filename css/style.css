@@ -33,9 +33,51 @@
 
 
 /* --------------------------------------------------------------------------
-   2. Base Reset & Accessibility Helpers
-   -------------------------------------------------------------------------- */
+2. Base Reset & Accessibility Helpers
+-------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+}
 
+html {
+line-height: 1.5;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+body {
+margin: 0;
+min-height: 100vh;
+background-color: var(--color-desk);
+color: var(--color-on-surface);
+font-family: var(--font-body);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+padding: var(--gutter-sm);
+}
+
+h1, h2, h3, h4, p, figure, ul, ol, pre, dl, dd {
+margin: 0;
+}
+
+ul, ol {
+padding: 0;
+list-style: none;
+}
+
+img, svg {
+display: block;
+max-width: 100%;
+}
+
+a {
+color: inherit;
+}
+.hidden {
+  display: none;
+}
 
 .sr-only {
 position: absolute;
@@ -492,8 +534,6 @@ display: flex;
 display: block;
 width: 28px;
 }
-
-
 }
 
 
