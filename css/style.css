@@ -44,8 +44,6 @@ Author: Xedric Angelo B. Pentecostes
 --text-headline-lg-size: 2rem;
 --text-headline-lg-lh: 2.5rem;
 
-
-
 --text-body-lg-size: 1rem;
 --text-body-lg-lh: 1.625rem;
 
@@ -68,6 +66,8 @@ Author: Xedric Angelo B. Pentecostes
 /* Radii */
 --radius-sm: 4px;
 --radius-lg: 16px;
+--radius-md: 12px;
+--radius-full: 9999px;
 
 /* Shadows & Motion */
 --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -107,10 +107,12 @@ padding: var(--gutter-sm);
 
 h1,
 h2,
-p {
-margin: 0;
+h3,
+p,
+dl,
+dd {
+  margin: 0;
 }
-
 img {
 display: block;
 max-width: 100%;
@@ -441,7 +443,26 @@ width: fit-content;
 .contact-link:hover {
 text-decoration: underline;
 }
-
+.heading-page{
+font-family: var(--font-display);
+font-size: var(--text-display-mobile-size);
+line-height: var(--text-display-mobile-lh);
+letter-spacing: -0.25px;
+font-weight: 600;
+color: var(--color-on-surface);  
+}
+.heading-md {
+font-family: var(--font-display);
+font-size: var(--text-headline-md-size);
+line-height: var(--text-headline-md-lh);
+font-weight: 600;
+}
+.title-lg {
+font-family: var(--font-display);
+font-size: var(--text-title-lg-size);
+line-height: var(--text-title-lg-lh);
+font-weight: 500;
+}
 /* --------------------------------------------------------------------------
 6. Layout Components & Illustrations
 -------------------------------------------------------------------------- */
