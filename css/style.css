@@ -443,6 +443,8 @@ width: fit-content;
 .contact-link:hover {
 text-decoration: underline;
 }
+
+/*this part is responsible for the size of a text. One example would be in about. they're the one manipulating the size of the text*/
 .heading-page{
 font-family: var(--font-display);
 font-size: var(--text-display-mobile-size);
@@ -462,6 +464,26 @@ font-family: var(--font-display);
 font-size: var(--text-title-lg-size);
 line-height: var(--text-title-lg-lh);
 font-weight: 500;
+}
+.title-md {
+font-family: var(--font-display);
+font-size: var(--text-title-md-size);
+line-height: var(--text-title-md-lh);
+letter-spacing: 0.1px;
+font-weight: 500;
+}
+.body-lg {
+font-family: var(--font-body);
+font-size: var(--text-body-lg-size);
+line-height: var(--text-body-lg-lh);
+}
+
+.text-primary {
+color: var(--color-primary);
+}
+
+.prose-limit {
+max-width: 65ch;
 }
 /* --------------------------------------------------------------------------
 6. Layout Components & Illustrations
@@ -515,7 +537,19 @@ display: flex;
 flex-direction: column;
 gap: var(--gutter-md);
 }
-
+.avatar-frame {
+width: 9.9rem;
+height: 13rem;
+overflow: hidden;
+background-color: var(--color-surface-container);
+border: 2px solid var(--color-outline);
+border-radius: var(--radius-md);
+padding: var(--gutter-sm);
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+}
 /* --------------------------------------------------------------------------
 7. Responsive Breakpoints
 -------------------------------------------------------------------------- */
