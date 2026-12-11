@@ -115,7 +115,12 @@ letter-spacing: 0.5px;
 text-decoration: none;
 }
 
-
+.notebook-spread {
+flex: 1 1 0%;
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+align-items: stretch;
+}
 
 /* Desktop Header */
 .desktop-header {
