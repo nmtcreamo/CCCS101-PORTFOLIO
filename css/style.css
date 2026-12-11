@@ -63,7 +63,9 @@ z-index: 10;
   background-color: var(--color-tertiary);
   
 }
-
+/* --------------------------------------------------------------------------
+   4. Notebook Shell, Dot Grid, Spine & Bookmark Tabs
+   -------------------------------------------------------------------------- */
 
 /* Mobile / Tablet Header -- gets triggered by the @mobile */ 
 .mobile-header {
@@ -89,6 +91,16 @@ font-weight: 500;
 letter-spacing: 0.5px;
 text-decoration: none;
 }
+
+/* Desktop Header */
+.desktop-header {
+display: none;
+align-items: center;
+justify-content: space-between;
+padding: var(--gutter-lg) var(--gutter-xl) var(--gutter-xs);
+border-bottom: 1px solid var(--color-outline-variant);
+}
+
 
 /* --------------------------------------------------------------------------
    5. Typography
@@ -121,6 +133,12 @@ text-decoration: none;
 
   .avatar-frame {
     width: 11rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    width: 1024px;
   }
 }
 
