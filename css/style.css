@@ -32,6 +32,10 @@
 }
 
 
+/* --------------------------------------------------------------------------
+   2. Base Reset & Accessibility Helpers
+   -------------------------------------------------------------------------- */
+
 
 .sr-only {
 position: absolute;
@@ -48,9 +52,9 @@ border: 0;
 /* --------------------------------------------------------------------------
 3. Surface & Color Classes
 -------------------------------------------------------------------------- */
-.surface-card {
-background-color: var();
-
+.surface-paper {
+background-color: var(--color-surface);
+color: var(--color-on-surface);
 }
 .surface-primary-container {
 background-color: var(--color-primary-container);
@@ -210,7 +214,7 @@ flex-shrink: 0;
 margin-left: -12px;
 }
 
-.bookmark-tabs--sub {
+.bookmark-tabs-sub {
 margin-top: var(--gutter-md);
 }
 
@@ -469,6 +473,10 @@ flex-direction: row;
 grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
 }
 
+.mobile-header {
+display: none;
+}
+
 .heading-page {
 font-size: var(--text-headline-lg-size);
 line-height: var(--text-headline-lg-lh);
@@ -477,7 +485,9 @@ letter-spacing: 0px;
 .notebook-page--right {
 border-top: 0;
 }
-
+.bookmark-tabs {
+display: flex;
+}
 .spiral-spine {
 display: block;
 width: 28px;
