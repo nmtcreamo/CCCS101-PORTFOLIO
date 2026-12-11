@@ -6,12 +6,21 @@
 --color-primary-container: #CBB5FF;
 --color-on-primary-container: #1C1B1A;
 
+--color-secondary: #F9D959;
+
 --color-surface: #F4F0E8;
- --color-surface-container-low: #ECE7DC;
+--color-on-secondary: #1C1B1A;
+
+--color-tertiary: #B4E3CE;
+--color-on-tertiary: #1C1B1A;
+--color-surface-container-low: #ECE7DC;
 
 --color-outline: #1C1B43;
 --color-dot-grid: #C9C6BF;
 
+
+--text-label-lg-size: 0.875rem;
+--text-label-lg-lh: 1.25rem;
 /*spacing*/
 --gutter-md: 16px;
 --gutter-xs: 4px;
@@ -57,29 +66,29 @@ border: 0;
 }
 
 /* --------------------------------------------------------------------------
-   3. Surface & Color Classes
-   -------------------------------------------------------------------------- */
+3. Surface & Color Classes
+-------------------------------------------------------------------------- */
 .surface-card {
-  background-color: var();
-  
+background-color: var();
+
 }
 .surface-primary-container {
-  background-color: var(--color-primary-container);
-  color: var(--color-on-primary-container);
+background-color: var(--color-primary-container);
+color: var(--color-on-primary-container);
 }
 
 .surface-secondary {
-  background-color: var();
-  
+background-color: var(--color-secondary);
+color: var(--color-on-secondary);
 }
 
 .surface-tertiary {
-  background-color: var(--color-tertiary);
-  
+background-color: var(--color-tertiary);
+color: var(--color-on-tertiary);
 }
 /* --------------------------------------------------------------------------
-   4. Notebook Shell, Dot Grid, Spine & Bookmark Tabs
-   -------------------------------------------------------------------------- */
+4. Notebook Shell, Dot Grid, Spine & Bookmark Tabs
+-------------------------------------------------------------------------- */
 
 /* Mobile / Tablet Header -- gets triggered by the @mobile */ 
 .mobile-header {
@@ -106,6 +115,8 @@ letter-spacing: 0.5px;
 text-decoration: none;
 }
 
+
+
 /* Desktop Header */
 .desktop-header {
 display: none;
@@ -123,51 +134,203 @@ flex-direction: column;
 gap: var(--gutter-lg);
 }
 
+.notebook-footer {
+border-top: 1px solid var(--color-outline-variant);
+padding: var(--gutter-sm) var(--gutter-lg);
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: var(--gutter-sm);
+color: var(--color-on-surface-variant);
+}
+
 .notebook-page--between {
 justify-content: space-between;
 }
+.notebook-page--center {
+align-items: center;
+justify-content: center;
+}
 
+.spiral-spine {
+display: none;
+background-color: var(--color-surface-container-low);
+border-left: 1px solid var(--color-outline-variant);
+border-right: 1px solid var(--color-outline-variant);
+background-image: repeating-linear-gradient(
+to bottom,
+transparent 0px,
+transparent 14px,
+var(--color-outline) 14px,
+var(--color-outline) 19px,
+var(--color-spine-highlight) 19px,
+var(--color-spine-highlight) 21px,
+transparent 21px,
+transparent 34px
+);
+}
+
+/* Desktop Right-Edge Bookmark Tabs */
+/* Desktop Right-Edge Bookmark Tabs */
+.bookmark-tabs {
+display: none;
+flex-direction: column;
+gap: var(--gutter-xs);
+padding-top: var(--gutter-xl);
+flex-shrink: 0;
+margin-left: -12px;
+}
+
+.bookmark-tabs--sub {
+margin-top: var(--gutter-md);
+}
+
+.bookmark-tab {
+position: relative;
+z-index: 10;
+width: 3.5rem;
+height: 6rem;
+border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+box-shadow: var(--shadow-md);
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+transition: transform var(--transition-tab);
+}
+.bookmark-tab--tall {
+height: 9rem;
+}
+
+.bookmark-tab:hover {
+transform: translateX(4px);
+}
+
+.bookmark-tab.active {
+z-index: 30;
+width: 4rem;
+}
+
+.bookmark-tab.active:hover {
+transform: none;
+}
+
+.bookmark-tab-label {
+transform: rotate(90deg);
+font-family: var(--font-display);
+font-size: var(--text-label-lg-size);
+line-height: var(--text-label-lg-lh);
+font-weight: 500;
+letter-spacing: 0.4px;
+white-space: nowrap;
+}
 /* --------------------------------------------------------------------------
-   5. Typography
-   -------------------------------------------------------------------------- */
+5. Typography
+-------------------------------------------------------------------------- */
 
 .body-md {
-  font-family: var(--font-body);
-  font-size: var(--text-body-md-size);
-  line-height: var(--text-body-md-lh);
+font-family: var(--font-body);
+font-size: var(--text-body-md-size);
+line-height: var(--text-body-md-lh);
 }
 .label-sm {
-  font-family: var(--font-display);
-  font-size: var(--text-label-sm-size);
-  line-height: var(--text-label-sm-lh);
-  letter-spacing: 0.5px;
-  font-weight: 500;
+font-family: var(--font-display);
+font-size: var(--text-label-sm-size);
+line-height: var(--text-label-sm-lh);
+letter-spacing: 0.5px;
+font-weight: 500;
+}
+.label-lg {
+font-family: var(--font-display);
+font-size: var(--text-label-lg-size);
+line-height: var(--text-label-lg-lh);
+letter-spacing: 0.4px;
+font-weight: 500;
+}
+.mono-lg {
+font-family: var(--font-mono);
+font-size: var(--text-body-lg-size);
+line-height: var(--text-body-lg-lh);
+}
+.mono-md {
+font-family: var(--font-mono);
+font-size: var(--text-body-md-size);
+line-height: var(--text-body-md-lh);
 }
 .text-muted {
-  color: var(--color-on-surface-variant);
+color: var(--color-on-surface-variant);
 }
 
 .tracking-wide {
-  letter-spacing: 0.025em;
+letter-spacing: 0.025em;
 }
 .uppercase {
-  text-transform: uppercase;
+text-transform: uppercase;
+}
+
+
+.contact-link {
+text-decoration: none;
+width: fit-content;
+}
+
+.contact-link:hover {
+text-decoration: underline;
 }
 
 /* --------------------------------------------------------------------------
-   6. Layout Primitives & Components
-   -------------------------------------------------------------------------- */
+6. Layout Primitives & Components
+-------------------------------------------------------------------------- */
 
 .cover-art-left {
 width: 100%;
 max-width: 460px;
 margin: 0 auto;
 }
+.cover-art-right {
+width: 100%;
+max-width: 440px;
+margin: 0 auto;
+}
+
+.cover-art-left img,
+.cover-art-right img {
+width: 100%;
+height: auto;
+object-fit: contain;
+}
+
+.cover-contact-block {
+padding: 0 var(--gutter-sm) var(--gutter-sm);
+display: flex;
+flex-direction: column;
+gap: var(--gutter-md);
+}
+
+.stack-xs {
+display: flex;
+flex-direction: column;
+gap: var(--gutter-xs);
+}
+.sticky-note {
+box-shadow: var(--shadow-md);
+transform: rotate(-2deg);
+padding: var(--gutter-md) var(--gutter-lg);
+width: fit-content;
+max-width: 260px;
+}
+.row-wrap {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: var(--gutter-sm);
+}
 
 
 /* --------------------------------------------------------------------------
-   7. Responsive Breakpoints
-   -------------------------------------------------------------------------- */
+7. Responsive Breakpoints
+-------------------------------------------------------------------------- */
 @media (min-width: 640px) {
 body {
 padding: var(--gutter-md);
@@ -201,6 +364,14 @@ grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
 font-size: var(--text-headline-lg-size);
 line-height: var(--text-headline-lg-lh);
 letter-spacing: 0px;
+}
+.notebook-page--right {
+border-top: 0;
+}
+
+.spiral-spine {
+display: block;
+width: 28px;
 }
 }
 
