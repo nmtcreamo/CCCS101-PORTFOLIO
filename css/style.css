@@ -525,12 +525,12 @@ min-width: 0;
 
 
 .card {
-  border: 2px solid var(--color-outline);
-  border-radius: var(--radius-md);
-  padding: var(--gutter-md);   /* 16px */
-  display: flex;
-  flex-direction: column;
-  gap: var(--gutter-sm);  
+border: 2px solid var(--color-outline);
+border-radius: var(--radius-md);
+padding: var(--gutter-md);   /* 16px */
+display: flex;
+flex-direction: column;
+gap: var(--gutter-sm);  
 }
 
 
@@ -556,9 +556,9 @@ gap: var(--gutter-sm);
 }
 
 .grid-2col {
-display: grid;
-grid-template-columns: 1fr;
-gap: var(--gutter-md);
+padding: 2px;
+gap: 0;
+width: 5rem;
 }
 .sticky-note {
 box-shadow: var(--shadow-md);
@@ -566,6 +566,20 @@ transform: rotate(-2deg);
 padding: var(--gutter-md) var(--gutter-lg);
 width: fit-content;
 max-width: 260px;
+}
+
+.badge {
+border: 1px solid var(--color-outline);
+border-radius: var(--radius-sm);
+padding: var(--gutter-xs) var(--gutter-sm);
+font-family: var(--font-display);
+font-size: var(--text-label-sm-size);
+line-height: var(--text-label-sm-lh);
+letter-spacing: 0.5px;
+font-weight: 500;
+width: fit-content;
+white-space: nowrap;
+flex-shrink: 0;
 }
 
 /* Cover Illustrations */
@@ -595,6 +609,12 @@ display: flex;
 flex-direction: column;
 gap: var(--gutter-md);
 }
+.profile-header {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: var(--gutter-md);
+}
 .avatar-frame {
 width: 9.9rem;
 height: 13rem;
@@ -614,6 +634,50 @@ justify-content: center;
   height:50%;
   object-fit:contain;
   transform: scale(2);
+}
+
+.doodle-box {
+overflow: hidden;
+flex-shrink: 0;
+}
+
+.doodle-box img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+
+.quick-tour {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: var(--gutter-md);
+}
+
+.quick-tour-copy {
+max-width: 20rem;
+}
+.btn-pill {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: var(--gutter-xs);
+padding: var(--gutter-sm) var(--gutter-md);
+border-radius: var(--radius-full);
+border: 2px solid var(--color-outline);
+font-family: var(--font-display);
+font-size: var(--text-label-lg-size);
+line-height: var(--text-label-lg-lh);
+letter-spacing: 0.4px;
+font-weight: 500;
+text-decoration: none;
+cursor: pointer;
+transition: transform var(--transition-tab);
+}
+
+.btn-pill:hover {
+transform: translateY(-2px);
 }
 /* --------------------------------------------------------------------------
 7. Responsive Breakpoints
