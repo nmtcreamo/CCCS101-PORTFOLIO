@@ -465,6 +465,13 @@ font-size: var(--text-title-lg-size);
 line-height: var(--text-title-lg-lh);
 font-weight: 500;
 }
+.text-primary {
+color: var(--color-primary);
+}
+
+.prose-limit {
+max-width: 65ch;
+}
 .title-md {
 font-family: var(--font-display);
 font-size: var(--text-title-md-size);
@@ -488,13 +495,59 @@ max-width: 65ch;
 /* --------------------------------------------------------------------------
 6. Layout Components & Illustrations
 -------------------------------------------------------------------------- */
+.strack-md{
+display: flex;
+flex-direction:column;
+gap: var(--gutter-md);
+}
 
+
+.grid-2col {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+}
+
+.info-dl {
+display: grid;
+grid-template-columns: 1fr;
+gap: var(--gutter-sm) var(--gutter-md);
+padding: var(--gutter-sm) var(--gutter-md);
+background-color: var(--color-surface-container-low);
+border: 1px solid var(--color-outline-variant);
+border-radius: var(--radius-md);
+}
+.info-dl-item {
+display: flex;
+flex-direction: column;
+gap: 2px;
+min-width: 0;
+}
+
+
+.card {
+  border: 2px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+
+.card--lg {
+padding: var(--gutter-lg);
+gap: var(--gutter-md);
+}
 .stack-xs {
 display: flex;
 flex-direction: column;
 gap: var(--gutter-xs);
 }
-
+.stack-md {
+display: flex;
+flex-direction: column;
+gap: var(--gutter-md);
+}
 .row-wrap {
 display: flex;
 flex-wrap: wrap;
@@ -502,6 +555,11 @@ align-items: center;
 gap: var(--gutter-sm);
 }
 
+.grid-2col {
+display: grid;
+grid-template-columns: 1fr;
+gap: var(--gutter-md);
+}
 .sticky-note {
 box-shadow: var(--shadow-md);
 transform: rotate(-2deg);
@@ -552,10 +610,10 @@ justify-content: center;
 }
 
 .avatar-frame img{
-    width:50%;
-    height:50%;
-    object-fit:contain;
-    transform: scale(2);
+  width:50%;
+  height:50%;
+  object-fit:contain;
+  transform: scale(2);
 }
 /* --------------------------------------------------------------------------
 7. Responsive Breakpoints
