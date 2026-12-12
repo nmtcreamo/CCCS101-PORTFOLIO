@@ -527,10 +527,10 @@ min-width: 0;
 .card {
   border: 2px solid var(--color-outline);
   border-radius: var(--radius-md);
-  padding: 64px;
+  padding: var(--gutter-md);   /* 16px */
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--gutter-sm);  
 }
 
 
