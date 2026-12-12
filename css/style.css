@@ -1257,13 +1257,6 @@ textarea:focus-visible,
    - Pencil ........ the normal pointer (fits the notebook theme)
    - Miku hand ..... anything clickable (links, tabs, buttons)
    - Miku face ..... while the mouse button is held down on something clickable
-   Only for devices with a real mouse; touch screens never load these images.
-   Every cursor PNG shares a 32px canvas with the hotspot at 4,4, so you can
-   swap one for another by changing just the file name.
-   Each rule is written twice on purpose: the plain url() is the fallback for
-   browsers that can't do image-set() (which gives crisp 2x images on retina).
-   Text fields keep the normal text cursor so placing the caret stays precise.
-   Cursor art: personal, non-commercial use only (see assets/cursors/README.txt).
    -------------------------------------------------------------------------- */
 @media (hover: hover) and (pointer: fine) {
   html {
