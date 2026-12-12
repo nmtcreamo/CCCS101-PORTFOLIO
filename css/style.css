@@ -84,6 +84,11 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
   --transition-tab: 150ms ease-out;
   --transition-card: 200ms cubic-bezier(0.2, 0, 0, 1);
+  /* Hover & release glide gently (ease-in-out); pressing in stays crisp */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-press: 90ms;
+  --duration-hover: 300ms;
 }
 
 /* --------------------------------------------------------------------------
@@ -343,10 +348,18 @@ textarea:focus-visible,
   font-weight: 500;
   letter-spacing: 0.5px;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-hover) var(--ease-soft);
 }
 
 .mobile-tab.active {
   border-width: 2px;
+}
+
+.mobile-tab:active {
+  transform: scale(0.94);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-out);
 }
 
 /* Desktop Header */
@@ -357,24 +370,7 @@ textarea:focus-visible,
   padding: var(--gutter-lg) var(--gutter-xl) var(--gutter-xs);
   border-bottom: 1px solid var(--color-outline-variant);
 }
-/*
 
-
-
-
-
-
-
-remember that i skip desktop-header--sub for now
-
-
-
-
-
-
-
-
-*/
 .desktop-header--sub {
   gap: var(--gutter-sm);
   padding-bottom: var(--gutter-sm);
@@ -467,15 +463,22 @@ remember that i skip desktop-header--sub for now
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: transform var(--transition-tab);
+  transform-origin: left center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-hover) var(--ease-soft);
 }
 
 .bookmark-tab--tall {
   height: 9rem;
 }
 
-.bookmark-tab:hover {
-  transform: translateX(4px);
+/* Hover lift only on devices that really hover, so touch screens never get a
+   "stuck" lifted tab after a tap. :where() keeps specificity low so the
+   pressed state below always wins. */
+@media (hover: hover) {
+  .bookmark-tab:where(:not(.active)):hover {
+    transform: translateX(4px);
+  }
 }
 
 .bookmark-tab.active {
@@ -483,8 +486,10 @@ remember that i skip desktop-header--sub for now
   width: 4rem;
 }
 
-.bookmark-tab.active:hover {
-  transform: none;
+.bookmark-tab:active {
+  transform: translateX(1px) scale(0.96);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-out);
 }
 
 .bookmark-tab-label {
@@ -682,10 +687,6 @@ remember that i skip desktop-header--sub for now
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--gutter-sm) var(--gutter-md);
-  padding: var(--gutter-sm) var(--gutter-md);
-  background-color: var(--color-surface-container-low);
-  border: 1px solid var(--color-outline-variant);
-  border-radius: var(--radius-md);
 }
 
 .info-dl-item {
@@ -863,7 +864,8 @@ remember that i skip desktop-header--sub for now
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: transform var(--transition-tab);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-hover) var(--ease-soft);
 }
 
 .btn-pill--dark {
@@ -875,8 +877,16 @@ remember that i skip desktop-header--sub for now
   line-height: var(--text-label-sm-lh);
 }
 
-.btn-pill:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn-pill:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-pill:active {
+  transform: translateY(1px) scale(0.96);
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-out);
 }
 
 .btn-pill--lg {
@@ -1106,6 +1116,21 @@ remember that i skip desktop-header--sub for now
   padding-top: var(--gutter-xs);
 }
 
+#form-status:not(.hidden) {
+  animation: status-in 240ms var(--ease-out);
+}
+
+@keyframes status-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .contact-signoff {
   display: flex;
   align-items: flex-end;
@@ -1195,7 +1220,93 @@ remember that i skip desktop-header--sub for now
   }
 
   .btn-pill:hover,
-  .bookmark-tab:hover {
+  .btn-pill:active,
+  .bookmark-tab:where(:not(.active)):hover,
+  .bookmark-tab:active,
+  .mobile-tab:active {
     transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Page Transitions (tab / button navigation)
+   Cross-document View Transitions: the old page stays on screen and fades
+   into the new one, so a tap feels continuous instead of a hard cut.
+   Browsers without support ignore this block and navigate normally.
+   Needs http(s) — it does nothing when a page is opened from file://.
+   -------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Custom Cursors
+   - Pencil ........ the normal pointer (fits the notebook theme)
+   - Miku hand ..... anything clickable (links, tabs, buttons)
+   - Miku face ..... while the mouse button is held down on something clickable
+   Only for devices with a real mouse; touch screens never load these images.
+   Every cursor PNG shares a 32px canvas with the hotspot at 4,4, so you can
+   swap one for another by changing just the file name.
+   Each rule is written twice on purpose: the plain url() is the fallback for
+   browsers that can't do image-set() (which gives crisp 2x images on retina).
+   Text fields keep the normal text cursor so placing the caret stays precise.
+   Cursor art: personal, non-commercial use only (see assets/cursors/README.txt).
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("../assets/cursors/pencil.png") 4 4, auto;
+    cursor: image-set(
+        url("../assets/cursors/pencil.png") 1x,
+        url("../assets/cursors/pencil@2x.png") 2x
+      ) 4 4, auto;
+  }
+
+  :is(
+    a[href],
+    button:not(:disabled),
+    select,
+    summary,
+    [role="button"],
+    input:is([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]),
+    .btn-pill,
+    .bookmark-tab,
+    .mobile-tab
+  ) {
+    cursor: url("../assets/cursors/miku-hand.png") 4 4, pointer;
+    cursor: image-set(
+        url("../assets/cursors/miku-hand.png") 1x,
+        url("../assets/cursors/miku-hand@2x.png") 2x
+      ) 4 4, pointer;
+  }
+
+  :is(
+    a[href],
+    button:not(:disabled),
+    select,
+    summary,
+    [role="button"],
+    input:is([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]),
+    .btn-pill,
+    .bookmark-tab,
+    .mobile-tab
+  ):active {
+    cursor: url("../assets/cursors/miku-face.png") 4 4, pointer;
+    cursor: image-set(
+        url("../assets/cursors/miku-face.png") 1x,
+        url("../assets/cursors/miku-face@2x.png") 2x
+      ) 4 4, pointer;
   }
 }
